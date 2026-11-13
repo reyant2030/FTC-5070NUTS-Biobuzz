@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.Mechanisms;
 
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 
@@ -12,15 +13,16 @@ public class Drivetrain {
     private IMU imu;
 
     public void initDrivetrain(HardwareMap hwMap) {
-        frontLeftMotor = hwMap.get(DcMotor.class, "FL");
-        backLeftMotor = hwMap.get(DcMotor.class, "BL");
-        frontRightMotor = hwMap.get(DcMotor.class, "FR");
-        backRightMotor = hwMap.get(DcMotor.class, "BR");
+        frontLeftMotor = hwMap.get(DcMotor.class, "lf");
+        backLeftMotor = hwMap.get(DcMotor.class, "lr");
+        frontRightMotor = hwMap.get(DcMotor.class, "rf");
+        backRightMotor = hwMap.get(DcMotor.class, "rr");
 
 
         frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         backLeftMotor.setDirection(DcMotor.Direction.REVERSE);
         frontRightMotor.setDirection(DcMotor.Direction.REVERSE);
+        backRightMotor.setDirection(DcMotorSimple.Direction.FORWARD);
 
 
         frontLeftMotor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
@@ -62,17 +64,5 @@ public class Drivetrain {
         backLeftMotor.setPower(maxSpeed * (backLeftPower / maxPower));
         frontRightMotor.setPower(maxSpeed * (frontRightPower / maxPower));
         backRightMotor.setPower(maxSpeed * (backRightPower / maxPower));
-    }
-
-    public void fieldCentric(double forward, double strafe, double rotate){
-        double theta = Math.atan2(forward, strafe);
-        double r = Math.hypot(strafe, forward);
-
-        theta = AngleUnit.normalizeRadians(theta - imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS));
-
-        double newForward = r * Math.sin(theta);
-        double newStrafe = r * Math.cos(theta);
-
-        this.drive(newForward, newStrafe, rotate);
     }
 }

@@ -16,8 +16,8 @@ public class MainTeleOp extends OpMode {
     Depollenator depollenator = new Depollenator();
     IntakeTransfer intakeTransfer = new IntakeTransfer();
     TransferStopper transferStopper = new TransferStopper();
-    AdjustableHood adjustableHood = new AdjustableHood();
     Outtake outtake = new Outtake();
+    AdjustableHood adjustableHood = new AdjustableHood();
 
 
     @Override
@@ -26,8 +26,9 @@ public class MainTeleOp extends OpMode {
         depollenator.initDepollenator(hardwareMap);
         intakeTransfer.initTransfer(hardwareMap);
         transferStopper.initTransferStopper(hardwareMap);
-        adjustableHood.initHoodServo(hardwareMap);
         outtake.initOuttake(hardwareMap);
+        outtake.initOuttake2(hardwareMap);
+        adjustableHood.initHoodServo(hardwareMap);
     }
 
     @Override
@@ -35,22 +36,22 @@ public class MainTeleOp extends OpMode {
         forward = -gamepad1.left_stick_y;
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
-        drivetrain.fieldCentric(forward, strafe, rotate);
+        drivetrain.drive(forward, strafe, rotate);
 
         if (gamepad1.right_bumper) {
-            intakeTransfer.setTransferPower(1);
+            intakeTransfer.setTransferVelocity(2788);
         }
         else if (gamepad2.a) {
-            intakeTransfer.setTransferPower(0.3);
+            intakeTransfer.setTransferVelocity(2788);
         }
         else if (gamepad1.right_trigger > 0) {
-            intakeTransfer.setTransferPower(-1);
+            intakeTransfer.setTransferVelocity(-2788);
         }
         else {
-            intakeTransfer.setTransferPower(0);
+            intakeTransfer.setTransferVelocity(0);
         }
 
-        if (gamepad1.left_bumper) {
+        if (gamepad1.a) {
             depollenator.setPosition(0.995);
         }
         else {
@@ -65,29 +66,31 @@ public class MainTeleOp extends OpMode {
         }
 
         if (gamepad2.left_bumper) {
-            outtake.setOuttakeVelocity(1500);
+            outtake.setOuttakeVelocity(1470);
+            outtake.setOuttakeVelocity2(1470);
         }
         else if (gamepad2.right_bumper){
             outtake.setOuttakeVelocity(1400);
+            outtake.setOuttakeVelocity2(1400);
         }
         else if (gamepad2.right_trigger > 0) {
             outtake.setOuttakeVelocity(1600);
+            outtake.setOuttakeVelocity2(1600);
         }
         else if (gamepad2.left_trigger > 0) {
             outtake.setOuttakeVelocity(1800);
+            outtake.setOuttakeVelocity2(1800);
         }
         else {
             outtake.setOuttakeVelocity(0);
+            outtake.setOuttakeVelocity2(0);
         }
 
-        if (gamepad2.dpad_right) {
-            adjustableHood.setPower(1);
-        }
-        else if (gamepad2.dpad_up) {
-            adjustableHood.setPower(-1);
+        if (gamepad2.dpad_up) {
+            adjustableHood.setPostion(0.5);
         }
         else {
-            adjustableHood.setPower(0);
+            adjustableHood.setPostion(0);
         }
 
         telemetry.addData("RPM", outtake.getRPM());
