@@ -36,8 +36,8 @@ public class Constants {
 
     public static ThreeWheelConfig localizerConfig = new ThreeWheelConfig(c -> {
         c.leftEncoderName.set("lf");
-        c.rightEncoderName.set("rr");
-        c.strafeEncoderName.set("lr");
+        c.rightEncoderName.set("rf");
+        c.strafeEncoderName.set("rr");
         c.leftPodY.set(5.082616140390446);
         c.rightPodY.set(-4.708388956499954);
         c.strafePodX.set(-3.13254066173677);

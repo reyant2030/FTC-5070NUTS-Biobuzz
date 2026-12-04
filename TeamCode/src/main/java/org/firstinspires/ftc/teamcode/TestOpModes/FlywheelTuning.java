@@ -7,12 +7,20 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 
-@TeleOp(name = "Flywheel Tuner")
-public class FlywheelTuning extends OpMode {
-    public DcMotorEx outtakeMotor, outtakeMotor2;
+import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
+import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
+import org.firstinspires.ftc.teamcode.Mechanisms.TransferStopper;
 
-    public double highVelocity = 1450;
-    public double lowVelocity = 850;
+@TeleOp(name = "Flywheel Tuning")
+public class FlywheelTuning extends OpMode {
+
+    IntakeTransfer intakeTransfer = new IntakeTransfer();
+    TransferStopper transferStopper = new TransferStopper();
+    AdjustableHood adjustableHood = new AdjustableHood();
+    public DcMotorEx outtakeMotor;
+
+    public double highVelocity = 2900;
+    public double lowVelocity = 2500;
 
     double curTargetVelocity = highVelocity;
 
@@ -25,14 +33,16 @@ public class FlywheelTuning extends OpMode {
 
     @Override
     public void init() {
-        outtakeMotor = hardwareMap.get(DcMotorEx.class, "OuttakeMotor");
-        outtakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
+
+        outtakeMotor = hardwareMap.get(DcMotorEx.class, "CounterRollerMotor");
+        outtakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-        outtakeMotor2 = hardwareMap.get(DcMotorEx.class, "OuttakeMotor2");
-        outtakeMotor2.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
-        outtakeMotor2.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-        outtakeMotor2.setDirection(DcMotor.Direction.REVERSE);
+        outtakeMotor.setDirection(DcMotor.Direction.REVERSE);
+
+        adjustableHood.initHoodServo(hardwareMap);
+        intakeTransfer.initTransfer(hardwareMap);
+        transferStopper.initTransferStopper(hardwareMap);
     }
 
     @Override
@@ -69,20 +79,33 @@ public class FlywheelTuning extends OpMode {
             P -= stepSizes[stepIndex];
         }
 
+        if (gamepad1.x) {
+            transferStopper.setPosition(0.5);
+        }
+        else {
+            transferStopper.setPosition(0.25);
+        }
+
+        if (gamepad1.right_bumper) {
+            intakeTransfer.setTransferVelocity(2788);
+            adjustableHood.setPosition(0.95);
+        }
+        else {
+            intakeTransfer.setTransferVelocity(0);
+        }
+
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         outtakeMotor.setVelocity(curTargetVelocity);
-        outtakeMotor2.setVelocity(curTargetVelocity);
+        outtakeMotor.setVelocity(curTargetVelocity);
 
         double curVelocity = outtakeMotor.getVelocity();
-        double curVelocity2 = outtakeMotor2.getVelocity();
-        double error = curTargetVelocity - curVelocity;;
+        double error = curTargetVelocity - curVelocity;
 
         telemetry.addData("Target Velocity", curTargetVelocity);
         telemetry.addData("Current Velocity", "%.2f", curVelocity);
-        telemetry.addData("Current Velocity", "%.2f", curVelocity2);
         telemetry.addData("Error", "%.2f", error);
         telemetry.addLine("-------------------------------");
         telemetry.addData("Tuning P","%.4f (D-Pad U/D)", P);

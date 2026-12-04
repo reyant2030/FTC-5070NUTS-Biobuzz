@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode;
+package org.firstinspires.ftc.teamcode.TestOpModes;
 
 import com.pedropathing.math.Pose;
 import com.pedropathing.revhub.localizers.Encoder;
@@ -27,7 +27,6 @@ import java.util.function.Supplier;
  *   5. Rotate 360 deg CCW                    -> turn multiplier (and strafe pod X)
  * Then it shows the finished ThreeWheelConfig to copy into pedro/Constants.java.
  */
-@TeleOp(name = "EncoderValues", group = "Pedro Tuning")
 public class EncoderValues extends LinearOpMode {
 
     // Must match the robot configuration. Left/right = parallel (forward) pods, strafe = perpendicular pod.

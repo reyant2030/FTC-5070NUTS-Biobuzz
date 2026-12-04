@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.Mechanisms;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.pedropathing.ivy.Command;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -15,10 +17,4 @@ public class IntakeTransfer {
     public void setTransferVelocity(double velocity) {
         intakeTransfer.setVelocity(velocity);
     }
-    public Command intakeOn = Command.build()
-            .setStart(() -> intakeTransfer.setVelocity(2788))
-            .requiring(intakeTransfer);
-    public Command intakeOff = Command.build()
-            .setStart(() -> intakeTransfer.setVelocity(0))
-            .requiring(intakeTransfer);
 }
