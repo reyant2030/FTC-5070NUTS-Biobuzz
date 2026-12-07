@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import com.pedropathing.follower.Follower;
 
+import org.firstinspires.ftc.teamcode.AutonomousOpModes.StorageVariables;
 import org.firstinspires.ftc.teamcode.Mechanisms.FlowerRamp;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
@@ -41,45 +42,45 @@ public class SoloTwoTipFarPark extends OpMode {
 
     // ---- New section: other-side shot (starts at 57,9 and ends at 23.31,45.48) ----
     private final Pose new1Start = poseFactory.of(57, 9, 270);
-    private final Pose new1 = poseFactory.of(4.00, 5.00, 270);
+    private final Pose new1 = poseFactory.of(3.50, 4.50, 270);
     private final Pose new1Control1 = poseFactory.of(28.75, 22.75, 0);
-    private final Pose new2Start = poseFactory.of(4.00, 5.00, 270);
+    private final Pose new2Start = poseFactory.of(3.50, 4.50, 270);
     private final Pose new2 = poseFactory.of(2.00, 9.00, 270);
     private final Pose new3Start = poseFactory.of(2.00, 9.00, 270);
-    private final Pose new3 = poseFactory.of(2.00, 5.00, 270);
-    private final Pose new4Start = poseFactory.of(2.00, 5.00, 270);
+    private final Pose new3 = poseFactory.of(1.50, 4.50, 270);
+    private final Pose new4Start = poseFactory.of(1.50, 4.50, 270);
     private final Pose new4 = poseFactory.of(54.75, 126.75, 90);
     private final Pose new4Control1 = poseFactory.of(40.75, 141.5, 0);
     private final Pose new4Control2 = poseFactory.of(0, 90.00, 0);
     private final Pose new5Start = poseFactory.of(54.75, 126.75, 90);
     private final Pose new5 = poseFactory.of(58.00, 136.3, 90);
     private final Pose new6Start = poseFactory.of(58.00, 136.3, 90);
-    private final Pose new6 = poseFactory.of(23.31, 45.48, 180);
-    private final Pose new6Control1 = poseFactory.of(8.75, 56.75, 0);
-    private final Pose new6Control2 = poseFactory.of(17.00, 124.75, 0);
+    private final Pose new6 = poseFactory.of(17.00, 45.48, 180);
+    private final Pose new6Control1 = poseFactory.of(2.00, 56.75, 0);
+    private final Pose new6Control2 = poseFactory.of(8.00, 124.75, 0);
     // -------------------------------------------------------------------------------
 
-    private final Pose point4Start = poseFactory.of(23.31, 44.5, 180);
-    private final Pose point4 = poseFactory.of(8.98, 44.5, 180);
-    private final Pose point5Start = poseFactory.of(8.98, 44.5, 180);
-    private final Pose point5 = poseFactory.of(17.78, 44.5, 180);
-    private final Pose point6Start = poseFactory.of(17.78, 44.5, 180);
-    private final Pose point6 = poseFactory.of(8.98, 44.5, 180);
-    private final Pose point7Start = poseFactory.of(8.98, 44.5, 180);
-    private final Pose point7 = poseFactory.of(23.31, 44.5, 180);
-    private final Pose point8Start = poseFactory.of(23.31, 44.5, 180);
+    private final Pose point4Start = poseFactory.of(17.0, 44.5, 180);
+    private final Pose point4 = poseFactory.of(2, 44.5, 180);
+    private final Pose point5Start = poseFactory.of(2, 44.5, 180);
+    private final Pose point5 = poseFactory.of(8, 44.5, 180);
+    private final Pose point6Start = poseFactory.of(8, 44.5, 180);
+    private final Pose point6 = poseFactory.of(2, 44.5, 180);
+    private final Pose point7Start = poseFactory.of(2, 44.5, 180);
+    private final Pose point7 = poseFactory.of(17.00, 44.5, 180);
+    private final Pose point8Start = poseFactory.of(17.00, 44.5, 180);
     private final Pose point8 = poseFactory.of(60.75, 136.3, 90);
     private final Pose point8Control1 = poseFactory.of(10.75, 92.75, 0);
     private final Pose point8Control2 = poseFactory.of(25.75, 109.75, 0);
     private final Pose point9Start = poseFactory.of(60.75, 136.3, 90);
-    private final Pose point9 = poseFactory.of(45, 118.19, 90);
+    private final Pose point9 = poseFactory.of(43, 118.19, 90);
     private final Pose point10Start = poseFactory.of(46.48, 118.19, 90);
-    private final Pose point10 = poseFactory.of(45, 136.25, 90);
-    private final Pose point11Start = poseFactory.of(45, 136.25, 90);
-    private final Pose point11 = poseFactory.of(45, 126.50, 90);
-    private final Pose point12Start = poseFactory.of(45, 126.50, 90);
-    private final Pose point12 = poseFactory.of(45, 136.25, 90);
-    private final Pose point13Start = poseFactory.of(45, 136.25, 90);
+    private final Pose point10 = poseFactory.of(43, 136.25, 90);
+    private final Pose point11Start = poseFactory.of(43, 136.25, 90);
+    private final Pose point11 = poseFactory.of(43, 126.50, 90);
+    private final Pose point12Start = poseFactory.of(43, 126.50, 90);
+    private final Pose point12 = poseFactory.of(43, 136.25, 90);
+    private final Pose point13Start = poseFactory.of(43, 136.25, 90);
     private final Pose point13 = poseFactory.of(43.98, 118.19, 90);
     private final Pose point14Start = poseFactory.of(43.98, 118.19, 90);
     private final Pose point14 = poseFactory.of(60, 136.3, 90);
@@ -164,7 +165,7 @@ public class SoloTwoTipFarPark extends OpMode {
     public Command rampUp = instant(() -> flowerRamp.setPosition(0));
     public Command intakeOn = instant(() -> intakeTransfer.setTransferVelocity(2788));
     public Command intakeOff = instant(() -> intakeTransfer.setTransferVelocity(0));
-    public Command backOuttakeOn = instant(() -> outtake.setOuttakesVelocity(940));
+    public Command backOuttakeOn = instant(() -> outtake.setOuttakesVelocity(1015));
     public Command outtakeOff = instant(() -> outtake.setOuttakesVelocity(0));
     public Command openTS = instant(() -> transferStopper.setPosition(0.5));
     public Command closeTS = instant(() -> transferStopper.setPosition(0.25));
@@ -212,7 +213,6 @@ public class SoloTwoTipFarPark extends OpMode {
                 follow(follower, path6()),
                 waitMs(400),
                 follow(follower, path7()),
-                parallel(rampUp),
 
                 // Drive to shooting position and shoot
                 parallel(backOuttakeOn),
@@ -274,5 +274,11 @@ public class SoloTwoTipFarPark extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+    }
+
+
+    @Override
+    public void stop() {
+        StorageVariables.setPose(follower);
     }
 }

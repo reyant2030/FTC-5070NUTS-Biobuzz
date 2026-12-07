@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import com.pedropathing.follower.Follower;
 
+import org.firstinspires.ftc.teamcode.AutonomousOpModes.StorageVariables;
 import org.firstinspires.ftc.teamcode.Mechanisms.FlowerRamp;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
@@ -214,5 +215,10 @@ public class TwoTipAutoFarPark extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+    }
+
+    @Override
+    public void stop() {
+        StorageVariables.setPose(follower);
     }
 }

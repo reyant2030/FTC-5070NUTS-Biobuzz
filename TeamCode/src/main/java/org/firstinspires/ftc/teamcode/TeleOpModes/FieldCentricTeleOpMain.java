@@ -1,5 +1,8 @@
 package org.firstinspires.ftc.teamcode.TeleOpModes;
 
+import com.pedropathing.api.PoseFactory;
+import com.pedropathing.follower.Follower;
+import com.pedropathing.math.Pose;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -9,11 +12,14 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.AutonomousOpModes.StorageVariables;
 import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
 import org.firstinspires.ftc.teamcode.Mechanisms.FlowerRamp;
+import org.firstinspires.ftc.teamcode.Mechanisms.Goal;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Mechanisms.TransferStopper;
+import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 @TeleOp(name = "FieldCentricTeleOpMain")
 public class FieldCentricTeleOpMain extends OpMode {
@@ -24,8 +30,14 @@ public class FieldCentricTeleOpMain extends OpMode {
     TransferStopper transferStopper = new TransferStopper();
     AdjustableHood adjustableHood = new AdjustableHood();
     Outtake outtake = new Outtake();
+
+    public static Follower follower;
 //
     private IMU imu;
+
+    private final PoseFactory poseFactory = PoseFactory.degrees();
+
+    private final Pose start = poseFactory.of(57, 3, 270);
 
 
 
@@ -66,13 +78,35 @@ public class FieldCentricTeleOpMain extends OpMode {
         backLeftMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         frontRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         backRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+
+        //Follower init
+        //follower.setPose(StorageVariables.getPose().pose());
+        follower = Constants.create(hardwareMap);
+        follower.setPose(start);
+        follower.update();
     }
 
     @Override
     public void loop() {
         double y = -gamepad1.left_stick_y; // Remember, Y stick value is reversed
         double x = gamepad1.left_stick_x;
-        double rx = gamepad1.right_stick_x;
+        double rx;
+        double kP = 1.0;
+
+        if (gamepad1.left_bumper) {
+            double error = Goal.AngleError(follower.pose().x(), follower.pose().y(), follower.pose().heading(), true);
+            double power = kP * error;
+
+            if (power > 1.0) {
+                power = 1.0;
+            } else if (power < -1.0) {
+                power = -1.0;
+            }
+
+            rx = power;
+        } else {
+            rx = gamepad1.right_stick_x;
+        }
 
         // This button choice was made so that it is hard to hit on accident,
         // it can be freely changed based on preference.
@@ -146,5 +180,6 @@ public class FieldCentricTeleOpMain extends OpMode {
         }
 
         telemetry.addData("RPM", outtake.getRPM());
+        follower.update();
     }
 }

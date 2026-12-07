@@ -4,6 +4,7 @@ import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 
 import com.pedropathing.follower.Follower;
 
+import org.firstinspires.ftc.teamcode.AutonomousOpModes.StorageVariables;
 import org.firstinspires.ftc.teamcode.Mechanisms.FlowerRamp;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
@@ -37,7 +38,7 @@ public class SoloShootPark extends OpMode {
     private final Pose start = poseFactory.of(30, 138.5, 90);
     private final Pose point1 = poseFactory.of(30, 132.5, 125);
     private final Pose point2Start = poseFactory.of(30, 132.5, 125);
-    private final Pose point2 = poseFactory.of(8.75, 121.75, 0);
+    private final Pose point2 = poseFactory.of(8.75, 105.75, 0);
 
     public Path path1() {
         return line(start, point1).linear(start, point1);
@@ -106,5 +107,11 @@ public class SoloShootPark extends OpMode {
     public void loop() {
         follower.update();
         Scheduler.execute();
+    }
+
+
+    @Override
+    public void stop() {
+        StorageVariables.setPose(follower);
     }
 }

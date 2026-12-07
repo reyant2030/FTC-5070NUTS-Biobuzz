@@ -1,4 +1,5 @@
 package org.firstinspires.ftc.teamcode.TeleOpModes;
+import com.pedropathing.follower.Follower;
 import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
@@ -7,8 +8,10 @@ import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.teamcode.AutonomousOpModes.StorageVariables;
 import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
 import org.firstinspires.ftc.teamcode.Mechanisms.FlowerRamp;
+import org.firstinspires.ftc.teamcode.Mechanisms.Goal;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.TransferStopper;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
@@ -20,6 +23,8 @@ public class MainTeleOp extends OpMode {
     TransferStopper transferStopper = new TransferStopper();
     Outtake outtake = new Outtake();
     AdjustableHood adjustableHood = new AdjustableHood();
+
+    public static Follower follower;
 
     private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
     private IMU imu;
@@ -60,13 +65,33 @@ public class MainTeleOp extends OpMode {
         transferStopper.initTransferStopper(hardwareMap);
         outtake.initOuttake(hardwareMap);
         adjustableHood.initHoodServo(hardwareMap);
+
+        //Follower init
+        follower.setPose(StorageVariables.getPose().pose());
+        follower.update();
     }
 
     @Override
     public void loop() {
         double y = -gamepad1.left_stick_y;
         double x = gamepad1.left_stick_x;
-        double rx = gamepad1.right_stick_x;
+        double rx;
+        double kP = 1.0;
+
+        if (gamepad1.left_bumper) {
+            double error = Goal.AngleError(follower.pose().x(), follower.pose().y(), follower.pose().heading(), true);
+            double power = kP * error;
+
+            if (power > 1.0) {
+                power = 1.0;
+            } else if (power < 0.0) {
+                power = 0.0;
+            }
+
+            rx = power;
+        } else {
+            rx = gamepad1.right_stick_x;
+        }
 
         if (gamepad1.back) {
             imu.resetYaw();
@@ -131,5 +156,6 @@ public class MainTeleOp extends OpMode {
         }
 
         telemetry.addData("RPM", outtake.getRPM());
+        follower.update();
     }
 }
