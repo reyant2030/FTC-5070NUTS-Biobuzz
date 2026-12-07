@@ -17,17 +17,17 @@ public class Outtake {
         counterRollerMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         counterRollerMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
         counterRollerMotor.setDirection(DcMotorEx.Direction.REVERSE);
-        counterRollerMotor.setVelocityPIDFCoefficients(5, 0, 0, 11.0104);
+        counterRollerMotor.setVelocityPIDFCoefficients(15.9, 0, 0, 11.9);
 
         outtakeMotor = hwMap.get(DcMotorEx.class, "OuttakeMotor");
         outtakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         outtakeMotor.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
-        outtakeMotor.setVelocityPIDFCoefficients(80, 0, 0, 17.869);
+        outtakeMotor.setVelocityPIDFCoefficients(80, 0, 0, 17.38);
 
         outtakeMotor2 = hwMap.get(DcMotorEx.class, "OuttakeMotor2");
         outtakeMotor2.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         outtakeMotor2.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.FLOAT);
-        outtakeMotor2.setVelocityPIDFCoefficients(80, 0, 0, 17.869);
+        outtakeMotor2.setVelocityPIDFCoefficients(80, 0, 0, 17.38);
     }
 
     public void setOuttakesVelocity(double velocity) {

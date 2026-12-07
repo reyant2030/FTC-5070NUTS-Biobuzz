@@ -19,8 +19,8 @@ public class FlywheelTuning extends OpMode {
     AdjustableHood adjustableHood = new AdjustableHood();
     public DcMotorEx outtakeMotor;
 
-    public double highVelocity = 2900;
-    public double lowVelocity = 2500;
+    public double highVelocity = 1020;
+    public double lowVelocity = 700;
 
     double curTargetVelocity = highVelocity;
 
@@ -35,10 +35,13 @@ public class FlywheelTuning extends OpMode {
     public void init() {
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
 
-        outtakeMotor = hardwareMap.get(DcMotorEx.class, "CounterRollerMotor");
+        outtakeMotor = hardwareMap.get(DcMotorEx.class, "OuttakeMotor");
         outtakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-        outtakeMotor.setDirection(DcMotor.Direction.REVERSE);
+
+        outtakeMotor = hardwareMap.get(DcMotorEx.class, "OuttakeMotor2");
+        outtakeMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+        outtakeMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
         adjustableHood.initHoodServo(hardwareMap);
         intakeTransfer.initTransfer(hardwareMap);

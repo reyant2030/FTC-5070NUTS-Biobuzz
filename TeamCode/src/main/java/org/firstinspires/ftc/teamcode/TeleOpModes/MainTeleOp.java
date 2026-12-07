@@ -120,7 +120,6 @@ public class MainTeleOp extends OpMode {
         if (gamepad2.left_bumper) {
             outtake.setOuttakesVelocity(1020);
             adjustableHood.setPosition(0.95);
-            outtake.setRollerVelocity(900);
         }
         else if (gamepad2.right_bumper) {
             outtake.setOuttakesVelocity(950);

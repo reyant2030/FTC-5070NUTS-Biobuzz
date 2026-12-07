@@ -10,8 +10,7 @@ import com.qualcomm.robotcore.hardware.IMU;
 
 import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 import org.firstinspires.ftc.teamcode.Mechanisms.AdjustableHood;
-import org.firstinspires.ftc.teamcode.Mechanisms.Depollenator;
-import org.firstinspires.ftc.teamcode.Mechanisms.Drivetrain;
+import org.firstinspires.ftc.teamcode.Mechanisms.FlowerRamp;
 import org.firstinspires.ftc.teamcode.Mechanisms.IntakeTransfer;
 import org.firstinspires.ftc.teamcode.Mechanisms.Outtake;
 import org.firstinspires.ftc.teamcode.Mechanisms.TransferStopper;
@@ -20,9 +19,7 @@ import org.firstinspires.ftc.teamcode.Mechanisms.TransferStopper;
 public class FieldCentricTeleOpMain extends OpMode {
 
     private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
-    Drivetrain drivetrain = new Drivetrain();
-    double forward, strafe, rotate;
-    Depollenator depollenator = new Depollenator();
+    FlowerRamp flowerRamp = new FlowerRamp();
     IntakeTransfer intakeTransfer = new IntakeTransfer();
     TransferStopper transferStopper = new TransferStopper();
     AdjustableHood adjustableHood = new AdjustableHood();
@@ -37,22 +34,21 @@ public class FieldCentricTeleOpMain extends OpMode {
         imu = hardwareMap.get(IMU.class, "imu");
         IMU.Parameters parameters = new IMU.Parameters(
                 new RevHubOrientationOnRobot(
-                        RevHubOrientationOnRobot.LogoFacingDirection.UP,
-                        RevHubOrientationOnRobot.UsbFacingDirection.FORWARD
+                        RevHubOrientationOnRobot.LogoFacingDirection.BACKWARD,
+                        RevHubOrientationOnRobot.UsbFacingDirection.LEFT
                 )
         );
         imu.initialize(parameters);
-        drivetrain.initDrivetrain(hardwareMap);
-        depollenator.initDepollenator(hardwareMap);
+        flowerRamp.initFlowerRamp(hardwareMap);
         intakeTransfer.initTransfer(hardwareMap);
         transferStopper.initTransferStopper(hardwareMap);
         adjustableHood.initHoodServo(hardwareMap);
         outtake.initOuttake(hardwareMap);
 
-        frontLeftMotor = hardwareMap.get(DcMotor.class, "FL");
-        backLeftMotor = hardwareMap.get(DcMotor.class, "BL");
-        frontRightMotor = hardwareMap.get(DcMotor.class, "FR");
-        backRightMotor = hardwareMap.get(DcMotor.class, "BR");
+        frontLeftMotor = hardwareMap.get(DcMotor.class, "lf");
+        backLeftMotor = hardwareMap.get(DcMotor.class, "lr");
+        frontRightMotor = hardwareMap.get(DcMotor.class, "rf");
+        backRightMotor = hardwareMap.get(DcMotor.class, "rr");
 
 
         frontLeftMotor.setDirection(DcMotor.Direction.REVERSE);
@@ -74,10 +70,6 @@ public class FieldCentricTeleOpMain extends OpMode {
 
     @Override
     public void loop() {
-        forward = -gamepad1.left_stick_y;
-        strafe = gamepad1.left_stick_x;
-        rotate = gamepad1.right_stick_x;
-
         double y = -gamepad1.left_stick_y; // Remember, Y stick value is reversed
         double x = gamepad1.left_stick_x;
         double rx = gamepad1.right_stick_x;
@@ -85,7 +77,7 @@ public class FieldCentricTeleOpMain extends OpMode {
         // This button choice was made so that it is hard to hit on accident,
         // it can be freely changed based on preference.
         // The equivalent button is start on Xbox-style controllers.
-        if (gamepad1.options) {
+        if (gamepad1.back) {
             imu.resetYaw();
         }
 
@@ -111,57 +103,46 @@ public class FieldCentricTeleOpMain extends OpMode {
         frontRightMotor.setPower(frontRightPower);
         backRightMotor.setPower(backRightPower);
 
-        if (gamepad1.right_bumper) {
-            intakeTransfer.setTransferPower(1);
-        }
-        else if (gamepad2.a) {
-            intakeTransfer.setTransferPower(0.3);
-        }
-        else if (gamepad1.right_trigger > 0) {
-            intakeTransfer.setTransferPower(-1);
+        if (gamepad1.a) {
+            flowerRamp.setPosition(0.45);
         }
         else {
-            intakeTransfer.setTransferPower(0);
+            flowerRamp.setPosition(0);
         }
 
-        if (gamepad1.left_bumper) {
-            depollenator.setPosition(0.995);
+        if (gamepad1.right_bumper) {
+            intakeTransfer.setTransferVelocity(2788);
+        }
+        else if (gamepad2.a) {
+            intakeTransfer.setTransferVelocity(2788);
+        }
+        else if (gamepad1.right_trigger > 0) {
+            intakeTransfer.setTransferVelocity(-2788);
         }
         else {
-            depollenator.setPosition(0.4);
+            intakeTransfer.setTransferVelocity(0);
+        }
+
+        if (gamepad1.a) {
+            flowerRamp.setPosition(0.48);
+        }
+        else {
+            flowerRamp.setPosition(0);
         }
 
         if (gamepad2.x) {
-            transferStopper.setPosition(0);
+            transferStopper.setPosition(0.5);
         }
         else {
             transferStopper.setPosition(0.25);
         }
 
         if (gamepad2.left_bumper) {
-            outtake.setOuttakeVelocity(1500);
-        }
-        else if (gamepad2.right_bumper){
-            outtake.setOuttakeVelocity(1400);
-        }
-        else if (gamepad2.right_trigger > 0) {
-            outtake.setOuttakeVelocity(1600);
-        }
-        else if (gamepad2.left_trigger > 0) {
-            outtake.setOuttakeVelocity(1800);
+            outtake.setOuttakesVelocity(1020);
+            outtake.setRollerVelocity(900);
         }
         else {
-            outtake.setOuttakeVelocity(0);
-        }
-
-        if (gamepad2.dpad_right) {
-            adjustableHood.setPower(1);
-        }
-        else if (gamepad2.dpad_up) {
-            adjustableHood.setPower(-1);
-        }
-        else {
-            adjustableHood.setPower(0);
+            outtake.setOuttakesVelocity(0);
         }
 
         telemetry.addData("RPM", outtake.getRPM());
