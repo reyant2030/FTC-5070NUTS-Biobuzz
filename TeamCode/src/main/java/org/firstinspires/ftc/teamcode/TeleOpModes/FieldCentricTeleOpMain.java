@@ -80,9 +80,10 @@ public class FieldCentricTeleOpMain extends OpMode {
         backRightMotor.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         //Follower init
-        //follower.setPose(StorageVariables.getPose().pose());
+
         follower = Constants.create(hardwareMap);
-        follower.setPose(start);
+        follower.setPose(StorageVariables.getPose().pose());
+        //follower.setPose(start);
         follower.update();
     }
 
