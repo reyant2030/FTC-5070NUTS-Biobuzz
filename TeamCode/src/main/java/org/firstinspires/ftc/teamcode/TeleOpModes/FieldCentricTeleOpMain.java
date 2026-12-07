@@ -91,7 +91,7 @@ public class FieldCentricTeleOpMain extends OpMode {
         double y = -gamepad1.left_stick_y; // Remember, Y stick value is reversed
         double x = gamepad1.left_stick_x;
         double rx;
-        double kP = 1.0;
+        double kP = 0.5;
 
         if (gamepad1.left_bumper) {
             double error = Goal.AngleError(follower.pose().x(), follower.pose().y(), follower.pose().heading(), true);
