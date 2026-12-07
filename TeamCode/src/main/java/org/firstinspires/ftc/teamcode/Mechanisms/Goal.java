@@ -80,7 +80,7 @@ public class Goal {
         double yOffset = targetY - y;
 
         //Returning the angle
-        return AngleUnit.normalizeRadians(Math.atan2(yOffset, xOffset) - botAngle);
+        return AngleUnit.normalizeRadians(botAngle - Math.atan2(yOffset, xOffset));
     }
 }
 

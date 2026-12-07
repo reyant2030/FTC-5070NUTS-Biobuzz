@@ -138,7 +138,7 @@ public class FieldCentricTeleOpMain extends OpMode {
         backRightMotor.setPower(backRightPower);
 
         if (gamepad1.a) {
-            flowerRamp.setPosition(0.45);
+            flowerRamp.setPosition(0.43);
         }
         else {
             flowerRamp.setPosition(0);
