@@ -174,7 +174,7 @@ public class FieldCentricTeleOpMain extends OpMode {
 
         if (gamepad2.left_bumper) {
             outtake.setOuttakesVelocity(1020);
-            outtake.setRollerVelocity(900);
+            outtake.setRollerVelocity(2600);
         }
         else {
             outtake.setOuttakesVelocity(0);
