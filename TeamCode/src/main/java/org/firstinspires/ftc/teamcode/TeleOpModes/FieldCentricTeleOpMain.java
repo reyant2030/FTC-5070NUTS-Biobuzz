@@ -39,6 +39,8 @@ public class FieldCentricTeleOpMain extends OpMode {
 
     private final Pose start = poseFactory.of(57, 3, 270);
 
+    boolean isAutoAiming;
+
 
 
     @Override
@@ -82,10 +84,13 @@ public class FieldCentricTeleOpMain extends OpMode {
         //Follower init
 
         follower = Constants.create(hardwareMap);
-        follower.setPose(StorageVariables.getPose().pose());
-        //follower.setPose(start);
+        //follower.setPose(StorageVariables.getPose().pose());
+        follower.setPose(start);
         follower.update();
+
+        isAutoAiming = false;
     }
+
 
     @Override
     public void loop() {
@@ -94,7 +99,11 @@ public class FieldCentricTeleOpMain extends OpMode {
         double rx;
         double kP = 0.5;
 
-        if (gamepad1.left_bumper) {
+        if (gamepad1.leftTriggerWasPressed()) {
+            isAutoAiming = !isAutoAiming;
+        }
+
+        if (isAutoAiming) {
             double error = Goal.AngleError(follower.pose().x(), follower.pose().y(), follower.pose().heading(), true);
             double power = kP * error;
 
