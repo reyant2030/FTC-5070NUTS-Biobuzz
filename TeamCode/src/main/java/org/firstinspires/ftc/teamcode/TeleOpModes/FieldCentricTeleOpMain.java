@@ -97,6 +97,8 @@ public class FieldCentricTeleOpMain extends OpMode {
         double y = -gamepad1.left_stick_y; // Remember, Y stick value is reversed
         double x = gamepad1.left_stick_x;
         double rx;
+
+        //Tune this variable for autoaim: higher = more correction
         double kP = 0.5;
 
         if (gamepad1.leftTriggerWasPressed()) {
